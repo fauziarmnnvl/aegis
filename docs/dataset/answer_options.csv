@@ -1,0 +1,121 @@
+﻿option_id,question_id,question_code,option_order,option_label,mapped_value,status
+OPT001,Q01,GH01,1,Tidak Pernah,10,active
+OPT002,Q01,GH01,2,Kurang dari 1 kali dalam 5 tahun,30,active
+OPT003,Q01,GH01,3,Sekitar 1 kali dalam 2–5 tahun,50,active
+OPT004,Q01,GH01,4,Hampir setiap tahun,70,active
+OPT005,Q01,GH01,5,Beberapa kali setiap tahun,90,active
+OPT006,Q02,GH02,1,Hampir Tidak Terasa,10,active
+OPT007,Q02,GH02,2,Getaran Ringan,30,active
+OPT008,Q02,GH02,3,Getaran Sedang,50,active
+OPT009,Q02,GH02,4,Getaran Kuat,70,active
+OPT010,Q02,GH02,5,Sangat Kuat hingga Sulit Berdiri,90,active
+OPT011,Q03,GH03,1,Tidak Pernah,10,active
+OPT012,Q03,GH03,2,Jarang,30,active
+OPT013,Q03,GH03,3,Kadang-kadang,50,active
+OPT014,Q03,GH03,4,Sering,70,active
+OPT015,Q03,GH03,5,Sangat Sering,90,active
+OPT016,Q04,GH04,1,Tidak Pernah,10,active
+OPT017,Q04,GH04,2,Kerusakan Ringan,30,active
+OPT018,Q04,GH04,3,Kerusakan Sedang,50,active
+OPT019,Q04,GH04,4,Kerusakan Berat,70,active
+OPT020,Q04,GH04,5,Kerusakan Sangat Berat,90,active
+OPT021,Q05,GV01,1,Hampir Semua Tahan Gempa,10,active
+OPT022,Q05,GV01,2,Sebagian Besar Tahan Gempa,30,active
+OPT023,Q05,GV01,3,Campuran,50,active
+OPT024,Q05,GV01,4,Sebagian Besar Tidak Tahan Gempa,70,active
+OPT025,Q05,GV01,5,Hampir Semua Tidak Tahan Gempa,90,active
+OPT026,Q06,GV02,1,Sangat Sedikit,10,active
+OPT027,Q06,GV02,2,Sedikit,30,active
+OPT028,Q06,GV02,3,Sedang,50,active
+OPT029,Q06,GV02,4,Banyak,70,active
+OPT030,Q06,GV02,5,Sangat Banyak,90,active
+OPT031,Q07,GC01,1,Tidak Tahu,10,active
+OPT032,Q07,GC01,2,Kurang Tahu,30,active
+OPT033,Q07,GC01,3,Cukup Tahu,50,active
+OPT034,Q07,GC01,4,Tahu,70,active
+OPT035,Q07,GC01,5,Sangat Paham,90,active
+OPT036,Q08,GC02,1,Tidak Ada,10,active
+OPT037,Q08,GC02,2,Ada tetapi Sulit Digunakan,30,active
+OPT038,Q08,GC02,3,Ada dan Cukup Baik,50,active
+OPT039,Q08,GC02,4,Lengkap,70,active
+OPT040,Q08,GC02,5,Sangat Lengkap dan Rutin Digunakan,90,active
+OPT041,Q09,BH01,1,Tidak Pernah,10,active
+OPT042,Q09,BH01,2,Jarang,30,active
+OPT043,Q09,BH01,3,Kadang-kadang,50,active
+OPT044,Q09,BH01,4,Sering,70,active
+OPT045,Q09,BH01,5,Sangat Sering,90,active
+OPT046,Q10,BH02,1,Tidak Ada Genangan,10,active
+OPT047,Q10,BH02,2,Setinggi Mata Kaki,30,active
+OPT048,Q10,BH02,3,Setinggi Lutut,50,active
+OPT049,Q10,BH02,4,Setinggi Pinggang,70,active
+OPT050,Q10,BH02,5,Setinggi Dada atau Lebih,90,active
+OPT051,Q11,BH03,1,Tidak Dekat,10,active
+OPT052,Q11,BH03,2,Agak Jauh,30,active
+OPT053,Q11,BH03,3,Cukup Dekat,50,active
+OPT054,Q11,BH03,4,Dekat,70,active
+OPT055,Q11,BH03,5,Sangat Dekat,90,active
+OPT056,Q12,BH04,1,Kurang dari 1 Jam,10,active
+OPT057,Q12,BH04,2,1–6 Jam,30,active
+OPT058,Q12,BH04,3,6–12 Jam,50,active
+OPT059,Q12,BH04,4,12–24 Jam,70,active
+OPT060,Q12,BH04,5,Lebih dari 24 Jam,90,active
+OPT061,Q13,BV01,1,Sangat Sedikit,10,active
+OPT062,Q13,BV01,2,Sedikit,30,active
+OPT063,Q13,BV01,3,Cukup Banyak,50,active
+OPT064,Q13,BV01,4,Banyak,70,active
+OPT065,Q13,BV01,5,Sangat Banyak,90,active
+OPT066,Q14,BV02,1,Sangat Sedikit,10,active
+OPT067,Q14,BV02,2,Sedikit,30,active
+OPT068,Q14,BV02,3,Sedang,50,active
+OPT069,Q14,BV02,4,Banyak,70,active
+OPT070,Q14,BV02,5,Sangat Banyak,90,active
+OPT071,Q15,BC01,1,Tidak Tahu,10,active
+OPT072,Q15,BC01,2,Kurang Tahu,30,active
+OPT073,Q15,BC01,3,Cukup Tahu,50,active
+OPT074,Q15,BC01,4,Tahu,70,active
+OPT075,Q15,BC01,5,Sangat Paham,90,active
+OPT076,Q16,BC02,1,Tidak Ada,10,active
+OPT077,Q16,BC02,2,Ada tetapi Terbatas,30,active
+OPT078,Q16,BC02,3,Cukup Tersedia,50,active
+OPT079,Q16,BC02,4,Lengkap,70,active
+OPT080,Q16,BC02,5,Sangat Lengkap,90,active
+OPT081,Q17,LH01,1,Tidak Pernah,10,active
+OPT082,Q17,LH01,2,Jarang,30,active
+OPT083,Q17,LH01,3,Kadang-kadang,50,active
+OPT084,Q17,LH01,4,Sering,70,active
+OPT085,Q17,LH01,5,Sangat Sering,90,active
+OPT086,Q18,LH02,1,Datar,10,active
+OPT087,Q18,LH02,2,Agak Landai,30,active
+OPT088,Q18,LH02,3,Berbukit,50,active
+OPT089,Q18,LH02,4,Lereng Curam,70,active
+OPT090,Q18,LH02,5,Sangat Curam,90,active
+OPT091,Q19,LH03,1,Sangat Jarang,10,active
+OPT092,Q19,LH03,2,Jarang,30,active
+OPT093,Q19,LH03,3,Kadang-kadang,50,active
+OPT094,Q19,LH03,4,Sering,70,active
+OPT095,Q19,LH03,5,Sangat Sering,90,active
+OPT096,Q20,LH04,1,Tidak Ada Retakan,10,active
+OPT097,Q20,LH04,2,Retakan Kecil,30,active
+OPT098,Q20,LH04,3,Retakan Mulai Terlihat,50,active
+OPT099,Q20,LH04,4,Retakan Jelas,70,active
+OPT100,Q20,LH04,5,Retakan Banyak dan Lebar,90,active
+OPT101,Q21,LV01,1,Tidak Ada,10,active
+OPT102,Q21,LV01,2,Sedikit,30,active
+OPT103,Q21,LV01,3,Cukup Banyak,50,active
+OPT104,Q21,LV01,4,Banyak,70,active
+OPT105,Q21,LV01,5,Sangat Banyak,90,active
+OPT106,Q22,LV02,1,Sangat Sedikit,10,active
+OPT107,Q22,LV02,2,Sedikit,30,active
+OPT108,Q22,LV02,3,Sedang,50,active
+OPT109,Q22,LV02,4,Banyak,70,active
+OPT110,Q22,LV02,5,Sangat Banyak,90,active
+OPT111,Q23,LC01,1,Tidak Tahu,10,active
+OPT112,Q23,LC01,2,Kurang Tahu,30,active
+OPT113,Q23,LC01,3,Cukup Tahu,50,active
+OPT114,Q23,LC01,4,Tahu,70,active
+OPT115,Q23,LC01,5,Sangat Paham,90,active
+OPT116,Q24,LC02,1,Tidak Ada,10,active
+OPT117,Q24,LC02,2,Ada tetapi Terbatas,30,active
+OPT118,Q24,LC02,3,Cukup Tersedia,50,active
+OPT119,Q24,LC02,4,Lengkap,70,active
+OPT120,Q24,LC02,5,Sangat Lengkap,90,active

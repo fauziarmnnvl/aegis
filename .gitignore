@@ -1,0 +1,74 @@
+# =========================
+# Backend
+# =========================
+
+backend/.env
+backend/.venv/
+backend/venv/
+
+backend/*.db
+backend/*.sqlite3
+
+backend/__pycache__/
+backend/**/__pycache__/
+
+backend/.pytest_cache/
+backend/.mypy_cache/
+
+backend/*.pyc
+backend/*.pyo
+backend/*.pyd
+
+# =========================
+# Frontend
+# =========================
+
+frontend/.env
+frontend/node_modules/
+frontend/dist/
+
+frontend/*.tsbuildinfo
+
+# =========================
+# Root
+# =========================
+
+*.db
+*.sqlite3
+
+.pytest_cache/
+__pycache__/
+
+.venv/
+venv/
+
+# =========================
+# IDE
+# =========================
+
+.vscode/settings.json
+.idea/
+
+# =========================
+# OS
+# =========================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# Logs
+# =========================
+
+*.log
+
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# =========================
+# Environment
+# =========================
+
+.env

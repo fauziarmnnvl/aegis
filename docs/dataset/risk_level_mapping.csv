@@ -1,0 +1,14 @@
+component,level,min_score,max_score,description,status,headline,hero_description,color,icon,badge
+HAZARD,LOW,0,39,Nilai rendah,active,,,,,
+HAZARD,MEDIUM,40,69,Nilai sedang,active,,,,,
+HAZARD,HIGH,70,100,Nilai tinggi,active,,,,,
+VULNERABILITY,LOW,0,39,Nilai rendah,active,,,,,
+VULNERABILITY,MEDIUM,40,69,Nilai sedang,active,,,,,
+VULNERABILITY,HIGH,70,100,Nilai tinggi,active,,,,,
+CAPACITY,LOW,0,39,Nilai rendah,active,,,,,
+CAPACITY,MEDIUM,40,69,Nilai sedang,active,,,,,
+CAPACITY,HIGH,70,100,Nilai tinggi,active,,,,,
+RISK,RENDAH,0,33.29,Risiko bencana tergolong rendah.,active,Kondisi Aman Terkendali,Hasil assessment menunjukkan bahwa tingkat risiko Anda terhadap {disaster} saat ini berada pada kategori Rendah. Penilaian ini diperoleh dari kombinasi jawaban assessment dan karakteristik wilayah tempat tinggal Anda.,emerald,,Risiko Rendah
+RISK,SEDANG,33.3,66.59,Risiko bencana tergolong sedang.,active,Tetap Waspada,Hasil assessment menunjukkan bahwa tingkat risiko Anda terhadap {disaster} saat ini berada pada kategori Sedang. Penilaian ini diperoleh dari kombinasi jawaban assessment dan karakteristik wilayah tempat tinggal Anda.,amber,,Risiko Sedang
+RISK,TINGGI,66.6,85.0,Risiko bencana tergolong tinggi.,active,Perhatian Ekstra Diperlukan,Hasil assessment menunjukkan bahwa tingkat risiko Anda terhadap {disaster} saat ini berada pada kategori Tinggi. Penilaian ini diperoleh dari kombinasi jawaban assessment dan karakteristik wilayah tempat tinggal Anda.,orange,,Risiko Tinggi
+RISK,SANGAT_TINGGI,85.01,100,Risiko bencana tergolong sangat tinggi.,active,Tindakan Darurat Diperlukan,Hasil assessment menunjukkan bahwa tingkat risiko Anda terhadap {disaster} saat ini berada pada kategori Sangat Tinggi. Penilaian ini diperoleh dari kombinasi jawaban assessment dan karakteristik wilayah tempat tinggal Anda.,rose,,Risiko Sangat Tinggi
