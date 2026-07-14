@@ -133,9 +133,9 @@ Aegis/
 ## Clone Repository
 
 ```bash
-git clone https://github.com/<username>/Aegis.git
+git clone https://github.com/fauziarmnnvl/aegis.git
 
-cd Aegis
+cd aegis
 ```
 
 ## Backend
