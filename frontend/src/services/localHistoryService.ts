@@ -13,6 +13,9 @@ export function getHistory(): HistoryItem[] {
 
 export function saveToHistory(item: HistoryItem): void {
   const history = getHistory()
+  if (history.some(h => h.id === item.id)) {
+    return
+  }
   history.unshift(item)
   localStorage.setItem(STORAGE_KEY, JSON.stringify(history.slice(0, 50)))
 }

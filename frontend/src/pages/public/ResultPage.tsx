@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom'
 import { useAssessment } from '../../context/AssessmentContext'
 import ResultHero from '../../components/result/ResultHero'
 import ExecutiveSummary from '../../components/result/ExecutiveSummary'
-// ExecutiveSummary now embedded inside ResultHero as factor preview
 import RegionalContext from '../../components/result/RegionalContext'
 import KeyConcerns from '../../components/result/KeyConcerns'
 import PriorityActions from '../../components/result/PriorityActions'
@@ -14,20 +13,45 @@ import AnalysisLoader from '../../components/result/AnalysisLoader'
 import { saveToHistory } from '../../services/localHistoryService'
 import { formatProvinceName, formatRegionName } from '../../utils/presenters'
 import { normalizeRiskCategory } from '../../types'
+import type { HistoryItem } from '../../types'
 
-const ResultPage = () => {
+interface ResultPageProps {
+  historyModeItem?: HistoryItem;
+}
+
+const ResultPage = ({ historyModeItem }: ResultPageProps) => {
   const navigate = useNavigate()
-  const { state, dispatch, derivedAnswers } = useAssessment()
-  const { results, expandedResultIndex, selectedRegion } = state
+  const { state, dispatch, derivedAnswers: contextDerivedAnswers } = useAssessment()
+  
+  const isHistoryMode = !!historyModeItem
+
+  const results = isHistoryMode ? {
+    assessment_id: historyModeItem!.assessment_id,
+    results: historyModeItem!.results
+  } : state.results
+
+  const selectedRegion = isHistoryMode ? {
+    code: historyModeItem!.region_code,
+    province: historyModeItem!.region_province,
+    city_or_regency: historyModeItem!.region_name
+  } : state.selectedRegion
+
+  const derivedAnswers = isHistoryMode ? historyModeItem!.answer_records : contextDerivedAnswers
+
+  const [localExpandedIndex, setLocalExpandedIndex] = useState(0)
+  const expandedResultIndex = isHistoryMode ? localExpandedIndex : state.expandedResultIndex
+
   const [showLoader, setShowLoader] = useState(true)
 
   useEffect(() => {
+    if (isHistoryMode) return;
     if (!results && !state.loading) {
       navigate('/cek-risiko', { replace: true })
     }
-  }, [results, state.loading, navigate])
+  }, [results, state.loading, navigate, isHistoryMode])
 
   useEffect(() => {
+    if (isHistoryMode) return;
     if (results && selectedRegion) {
       const cleanResults = results.results.map((r) => ({
         ...r,
@@ -36,9 +60,9 @@ const ResultPage = () => {
         id: results.assessment_id,
         date: new Date().toISOString(),
         region_code: selectedRegion.code,
-        region_name: formatRegionName(selectedRegion),
+        region_name: formatRegionName(selectedRegion as any),
         region_province: formatProvinceName(selectedRegion.province),
-        disaster_types: state.selectedRisks.map((r) => r.id),
+        disaster_types: state.selectedRisk ? [state.selectedRisk.id] : [],
         results: cleanResults,
         assessment_id: results.assessment_id,
         answer_records: derivedAnswers.map((a) => ({
@@ -51,7 +75,7 @@ const ResultPage = () => {
         })),
       })
     }
-  }, [results])
+  }, [results, isHistoryMode, selectedRegion, derivedAnswers, state.selectedRisk])
 
   const handleLoaderComplete = useCallback(() => {
     setShowLoader(false)
@@ -73,7 +97,11 @@ const ResultPage = () => {
   const handleSwitchResult = (idx: number) => {
     window.scrollTo(0, 0)
     setShowLoader(true)
-    dispatch({ type: 'EXPAND_RESULT', payload: idx })
+    if (isHistoryMode) {
+      setLocalExpandedIndex(idx)
+    } else {
+      dispatch({ type: 'EXPAND_RESULT', payload: idx })
+    }
   }
 
   return (
@@ -112,10 +140,11 @@ const ResultPage = () => {
             disasterName={currentDisasterResult.disaster_name}
             score={currentResult.risk_score}
             category={normalizedCategory!}
-            region={selectedRegion}
+            region={selectedRegion as any}
             narrative={currentResult.summary.hero_narrative}
             keyFindings={currentResult.key_findings}
             riskCategoryDetail={currentDisasterResult.risk_category_detail}
+            historyDate={historyModeItem?.date}
           />
 
           {/* 2. EXECUTIVE SUMMARY */}
@@ -148,12 +177,12 @@ const ResultPage = () => {
 
           {/* 8. DETAIL ASSESSMENT */}
           <ResultDetails
-            answers={derivedAnswers}
+            answers={derivedAnswers as any}
             disasterName={currentDisasterResult.disaster_name}
           />
 
           {/* 9. NEXT STEP */}
-          <NextStep disasterName={currentDisasterResult.disaster_name} />
+          <NextStep disasterName={currentDisasterResult.disaster_name} isHistoryMode={isHistoryMode} />
 
         </article>
       )}

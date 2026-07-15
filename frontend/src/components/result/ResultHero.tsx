@@ -122,10 +122,11 @@ interface ResultHeroProps {
   narrative: string
   keyFindings: Finding[]
   riskCategoryDetail?: RiskCategoryDetail | null
+  historyDate?: string
 }
 
 export default function ResultHero({
-  disasterName, score, category, region, keyFindings, narrative: apiNarrative, riskCategoryDetail
+  disasterName, score, category, region, keyFindings, narrative: apiNarrative, riskCategoryDetail, historyDate
 }: ResultHeroProps) {
   const [phase, setPhase] = useState(0)
   const displayCategory = normalizeRiskCategory(category)
@@ -209,6 +210,18 @@ export default function ResultHero({
       </div>
 
       <div className="relative z-10 max-w-2xl mx-auto px-4 md:px-6 pt-14 pb-10 md:pt-16 md:pb-12 flex flex-col items-center text-center">
+
+        {/* ⓪ History Badge (If applicable) */}
+        {historyDate && (
+          <div style={vis(1)} className="mb-4">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-navy/5 border border-navy/10 rounded-md text-[10px] font-semibold text-navy-60 uppercase tracking-widest backdrop-blur-sm">
+              <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Riwayat Penilaian • {new Date(historyDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
+            </div>
+          </div>
+        )}
 
         {/* ① Context pill */}
         <div style={vis(1)} className="mb-6">

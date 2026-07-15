@@ -6,9 +6,9 @@ interface LogoProps {
 }
 
 const logoPaths: Record<string, string> = {
-  'icon-color': '/src/assets/logos/logo-icon-color.svg',
-  'icon-white': '/src/assets/logos/logo-icon-white.svg',
-  'icon-dark': '/src/assets/logos/logo-icon-dark.svg',
+  'icon-color': '/src/assets/logos/aegis-logo.jpg',
+  'icon-white': '/src/assets/logos/aegis-logo.jpg',
+  'icon-dark': '/src/assets/logos/aegis-logo.jpg',
 }
 
 export const Logo = ({
@@ -25,7 +25,7 @@ export const Logo = ({
         alt="Aegis"
         height={height}
         style={{ height: `${height}px`, width: 'auto' }}
-        className={className}
+        className={`rounded-md ${className}`}
       />
     )
   }

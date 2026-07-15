@@ -13,7 +13,6 @@ interface QuestionStepProps {
   isFirst: boolean
   isLast: boolean
   currentRiskName: string | null
-  sharedRiskNames: string[]
 }
 
 const QuestionStep = ({
@@ -26,10 +25,8 @@ const QuestionStep = ({
   onBack,
   isLast,
   currentRiskName,
-  sharedRiskNames,
 }: QuestionStepProps) => {
   const hasAnswer = selectedValue !== null
-  const isShared = sharedRiskNames.length > 0
 
   return (
     <div className="min-h-[80vh] px-4 py-10 md:py-12 max-w-3xl mx-auto">
@@ -50,21 +47,7 @@ const QuestionStep = ({
         </div>
       </div>
 
-      {isShared ? (
-        <div className="flex items-start gap-3 px-3 py-2.5 rounded-lg bg-bg-subtle border border-border mb-6">
-          <svg className="w-4 h-4 text-orange-primary flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M8 7h12M8 12h12M8 17h12M2 7h.01M2 12h.01M2 17h.01" />
-          </svg>
-          <div>
-            <p className="text-xs font-semibold text-navy uppercase tracking-wider">
-              Berlaku untuk {sharedRiskNames.length} risiko
-            </p>
-            <p className="text-xs text-navy-40">
-              {sharedRiskNames.join(' · ')}
-            </p>
-          </div>
-        </div>
-      ) : currentRiskName && (
+      {currentRiskName && (
         <div className="flex items-center gap-2 mb-6">
           <span className="w-1.5 h-1.5 rounded-full bg-orange-primary" />
           <span className="text-xs font-semibold text-navy uppercase tracking-wider">

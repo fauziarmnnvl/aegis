@@ -21,7 +21,7 @@ interface State {
   disasterTypes: DisasterType[]
   regions: Region[]
   selectedRegion: Region | null
-  selectedRisks: RiskSelection[]
+  selectedRisk: RiskSelection | null
   questionsByRisk: Map<number, SimpleQuestion[]>
   questionQueue: SimpleQuestion[]
   currentQuestionIndex: number
@@ -38,7 +38,7 @@ type Action =
   | { type: 'SELECT_REGION'; payload: Region }
   | { type: 'CONFIRM_REGION' }
   | { type: 'SET_QUESTIONS'; payload: { riskId: number; questions: SimpleQuestion[] }[] }
-  | { type: 'SELECT_RISKS'; payload: RiskSelection[] }
+  | { type: 'SELECT_RISK'; payload: RiskSelection | null }
   | { type: 'GENERATE_QUEUE' }
   | { type: 'NEXT_QUESTION' }
   | { type: 'PREV_QUESTION' }
@@ -52,20 +52,11 @@ type Action =
   | { type: 'RESET' }
 
 function generateQuestionQueue(
-  selectedRisks: RiskSelection[],
+  selectedRisk: RiskSelection | null,
   questionsByRisk: Map<number, SimpleQuestion[]>,
 ): SimpleQuestion[] {
-  const queue: SimpleQuestion[] = []
-  const seenIds = new Set<number>()
-  for (const risk of selectedRisks) {
-    const riskQuestions = questionsByRisk.get(risk.id) || []
-    for (const q of riskQuestions) {
-      if (seenIds.has(q.id)) continue
-      queue.push(q)
-      seenIds.add(q.id)
-    }
-  }
-  return queue
+  if (!selectedRisk) return []
+  return questionsByRisk.get(selectedRisk.id) || []
 }
 
 function findQuestionById(
@@ -84,26 +75,8 @@ function findQuestionById(
 
 export function expandAnswerRecords(
   answerMap: Record<number, AnswerRecord>,
-  selectedRisks: RiskSelection[],
-  questionsByRisk: Map<number, SimpleQuestion[]>,
-  questionQueue: SimpleQuestion[],
 ): AnswerRecord[] {
-  const result: AnswerRecord[] = []
-  for (const record of Object.values(answerMap)) {
-    const question = findQuestionById(record.questionId, questionQueue, questionsByRisk)
-    if (!question) continue
-    if (question.shared_across_disasters) {
-      for (const risk of selectedRisks) {
-        const riskQuestions = questionsByRisk.get(risk.id) || []
-        if (riskQuestions.some(q => q.id === record.questionId)) {
-          result.push({ ...record, disasterTypeId: risk.id })
-        }
-      }
-    } else {
-      result.push(record)
-    }
-  }
-  return result
+  return Object.values(answerMap)
 }
 
 const initialState: State = {
@@ -111,7 +84,7 @@ const initialState: State = {
   disasterTypes: [],
   regions: [],
   selectedRegion: null,
-  selectedRisks: [],
+  selectedRisk: null,
   questionsByRisk: new Map(),
   questionQueue: [],
   currentQuestionIndex: 0,
@@ -132,8 +105,8 @@ function reducer(state: State, action: Action): State {
       return { ...state, selectedRegion: action.payload }
     case 'CONFIRM_REGION':
       return { ...state, step: 'select-risks' }
-    case 'SELECT_RISKS':
-      return { ...state, selectedRisks: action.payload }
+    case 'SELECT_RISK':
+      return { ...state, selectedRisk: action.payload }
     case 'SET_QUESTIONS': {
       const map = new Map(state.questionsByRisk)
       for (const item of action.payload) {
@@ -142,7 +115,7 @@ function reducer(state: State, action: Action): State {
       return { ...state, questionsByRisk: map }
     }
     case 'GENERATE_QUEUE': {
-      const queue = generateQuestionQueue(state.selectedRisks, state.questionsByRisk)
+      const queue = generateQuestionQueue(state.selectedRisk, state.questionsByRisk)
       return {
         ...state,
         questionQueue: queue,
@@ -204,8 +177,8 @@ export const AssessmentProvider = ({ children }: { children: ReactNode }) => {
   const [state, dispatch] = useReducer(reducer, initialState)
 
   const derivedAnswers = useMemo(
-    () => expandAnswerRecords(state.answerMap, state.selectedRisks, state.questionsByRisk, state.questionQueue),
-    [state.answerMap, state.selectedRisks, state.questionsByRisk, state.questionQueue],
+    () => expandAnswerRecords(state.answerMap),
+    [state.answerMap],
   )
 
   const initApp = async () => {
@@ -225,15 +198,10 @@ export const AssessmentProvider = ({ children }: { children: ReactNode }) => {
     if (!state.selectedRegion) return
     dispatch({ type: 'START_PROCESSING' })
     try {
-      const expandedAnswers = expandAnswerRecords(
-        state.answerMap,
-        state.selectedRisks,
-        state.questionsByRisk,
-        state.questionQueue,
-      )
+      const expandedAnswers = expandAnswerRecords(state.answerMap)
       const payload = {
         region_code: state.selectedRegion.code,
-        disaster_type_ids: state.selectedRisks.map((r) => r.id),
+        disaster_type_ids: state.selectedRisk ? [state.selectedRisk.id] : [],
         answers: expandedAnswers.map((a) => ({
           question_id: a.questionId,
           selected_option_value: a.selectedValue,

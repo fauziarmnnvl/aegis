@@ -8,9 +8,10 @@ import PublicFooter from '../PublicFooter'
 
 interface NextStepProps {
   disasterName: string
+  isHistoryMode?: boolean
 }
 
-export default function NextStep({ disasterName }: NextStepProps) {
+export default function NextStep({ disasterName, isHistoryMode = false }: NextStepProps) {
   const { state, derivedAnswers } = useAssessment()
   const { results, expandedResultIndex, selectedRegion } = state
   const [isExporting, setIsExporting] = useState(false)
@@ -62,13 +63,17 @@ export default function NextStep({ disasterName }: NextStepProps) {
         <div className="relative z-10 pt-24 pb-16 md:pt-32 md:pb-24 max-w-3xl mx-auto px-4 md:px-6 text-center animate-fade-in">
           
           <h2 className="text-[11px] font-bold text-white/40 tracking-[0.2em] uppercase mb-4">
-            LANGKAH SELANJUTNYA
+            {isHistoryMode ? 'ARSIP PENILAIAN' : 'LANGKAH SELANJUTNYA'}
           </h2>
           <p className="text-3xl md:text-4xl font-display font-bold mb-6 tracking-tight text-white/90">
-            Apa yang ingin Anda lakukan selanjutnya?
+            {isHistoryMode 
+              ? 'Laporan ini berasal dari riwayat penilaian Anda' 
+              : 'Apa yang ingin Anda lakukan selanjutnya?'}
           </p>
           <p className="text-[15px] text-white/60 font-medium max-w-lg mx-auto mb-12 leading-relaxed">
-            Pengecekan risiko telah selesai. Anda dapat menyimpan hasil analisis atau melakukan cek risiko untuk jenis bencana lainnya.
+            {isHistoryMode 
+              ? 'Hasil analisis ini tersimpan sebagai bagian dari riwayat penilaian. Anda dapat mengunduh kembali laporan ini sebagai referensi, melakukan penilaian baru apabila kondisi wilayah berubah, atau kembali melihat seluruh riwayat penilaian.' 
+              : 'Pengecekan risiko telah selesai. Anda dapat menyimpan hasil analisis atau melakukan cek risiko untuk jenis bencana lainnya.'}
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">
@@ -91,18 +96,44 @@ export default function NextStep({ disasterName }: NextStepProps) {
               <span>{isExporting ? 'Menyiapkan PDF...' : 'Unduh Hasil Analisis PDF'}</span>
             </button>
 
-            {/* BUTTON SECONDARY: Cek Risiko Bencana Lain */}
-            <Link
-              to="/cek-risiko"
-              className="group flex items-center justify-center gap-3 w-full sm:w-auto h-14 px-8 bg-transparent hover:bg-white/[0.04] border border-white/20 hover:border-orange-500 text-white rounded-full font-bold text-[14px] transition-all duration-250 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-white/20"
-            >
-              <svg className="w-5 h-5 text-white/70 group-hover:text-white transition-all duration-250 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                <path d="M12 8v4" />
-                <path d="M12 16h.01" />
-              </svg>
-              <span>Cek Risiko Bencana Lain</span>
-            </Link>
+            {/* BUTTON SECONDARY & TERTIARY */}
+            {isHistoryMode ? (
+              <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-3 w-full sm:w-auto">
+                <Link
+                  to="/cek-risiko"
+                  className="group flex items-center justify-center gap-3 w-full sm:w-auto h-14 px-8 bg-transparent hover:bg-white/[0.04] border border-white/20 hover:border-orange-500 text-white rounded-full font-bold text-[14px] transition-all duration-250 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-white/20"
+                >
+                  <svg className="w-5 h-5 text-white/70 group-hover:text-white transition-all duration-250 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="M12 8v4" />
+                    <path d="M12 16h.01" />
+                  </svg>
+                  <span>Penilaian Baru</span>
+                </Link>
+                <Link
+                  to="/riwayat"
+                  className="group flex items-center justify-center gap-3 w-full sm:w-auto h-14 px-7 bg-transparent hover:bg-white/[0.04] border border-white/10 hover:border-white/30 text-white/80 hover:text-white rounded-full font-bold text-[14px] transition-all duration-250 transform hover:-translate-y-1 focus:outline-none"
+                >
+                  <svg className="w-4 h-4 text-white/60 group-hover:text-white transition-all duration-250 group-hover:-translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12" />
+                    <polyline points="12 19 5 12 12 5" />
+                  </svg>
+                  <span>Kembali ke Riwayat</span>
+                </Link>
+              </div>
+            ) : (
+              <Link
+                to="/cek-risiko"
+                className="group flex items-center justify-center gap-3 w-full sm:w-auto h-14 px-8 bg-transparent hover:bg-white/[0.04] border border-white/20 hover:border-orange-500 text-white rounded-full font-bold text-[14px] transition-all duration-250 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-white/20"
+              >
+                <svg className="w-5 h-5 text-white/70 group-hover:text-white transition-all duration-250 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="M12 8v4" />
+                  <path d="M12 16h.01" />
+                </svg>
+                <span>Cek Risiko Bencana Lain</span>
+              </Link>
+            )}
 
           </div>
         </div>

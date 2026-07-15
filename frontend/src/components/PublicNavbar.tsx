@@ -32,28 +32,19 @@ const PublicNavbar = () => {
 
   const containerClasses = `fixed top-3 md:top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-1.5rem)] md:w-[calc(100%-3rem)] max-w-[1200px] transition-all duration-300`
 
-  const barClasses = `w-full rounded-xl border backdrop-blur-xl shadow-lg transition-all duration-300 flex items-center justify-between px-4 ${
+  const barClasses = `w-full rounded-xl border backdrop-blur-xl shadow-lg transition-all duration-300 flex items-center justify-between px-5 ${
     scrolled
-       ? 'h-11 bg-bg-base/85 border-border/40 shadow-[0_1px_12px_rgba(26,26,46,0.04)]'
-      : `h-12 ${navScrolledOpacity} border-border/20 shadow-[0_2px_20px_rgba(26,26,46,0.02)]`
+       ? 'h-[64px] bg-bg-base/85 border-border/40 shadow-[0_1px_12px_rgba(26,26,46,0.04)]'
+      : `h-[72px] ${navScrolledOpacity} border-border/20 shadow-[0_2px_20px_rgba(26,26,46,0.02)]`
   }`
 
   return (
     <header className={containerClasses} data-navbar="public">
       <div className={barClasses}>
         {/* Left — Logo */}
-        <Link to="/" className="flex items-center gap-2 flex-shrink-0">
-          <Logo variant="full" height={scrolled ? 20 : 22} />
-          {/* Micro green dot — desktop only, tooltip on hover */}
-          <span className="hidden lg:inline-flex relative group">
-            <span className="relative flex w-1.5 h-1.5">
-              <span className="absolute inset-0 rounded-full bg-green-primary/40 animate-ping" style={{ animationDuration: '3s' }} />
-              <span className="relative rounded-full bg-green-primary w-1.5 h-1.5" />
-            </span>
-            <span className="absolute left-1/2 -translate-x-1/2 top-full mt-2 px-2 py-0.5 text-[9px] font-medium text-white bg-navy/90 rounded border border-white/10 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
-              Online
-            </span>
-          </span>
+        <Link to="/" className="flex items-center gap-3 flex-shrink-0">
+          <Logo variant="icon" height={scrolled ? 24 : 26} />
+          <span className="text-lg md:text-xl font-bold tracking-tight text-navy">Aegis</span>
         </Link>
 
         {/* Center — Navigation (desktop) */}
@@ -83,7 +74,7 @@ const PublicNavbar = () => {
         <div className="flex items-center gap-2">
           <Link
             to="/cek-risiko"
-            className="px-3.5 py-1.5 bg-orange-primary text-white text-xs md:text-sm font-semibold rounded-lg hover:bg-orange-primary/90 active:bg-orange-primary/80 transition-all duration-200 shadow-[0_0_0_rgba(244,58,9,0)] hover:shadow-[0_0_16px_rgba(244,58,9,0.15)]"
+            className="px-5 py-2 md:py-2.5 bg-orange-primary text-white text-xs md:text-sm font-semibold rounded-lg hover:bg-orange-primary/90 active:bg-orange-primary/80 transition-all duration-200 shadow-[0_0_0_rgba(244,58,9,0)] hover:shadow-[0_0_16px_rgba(244,58,9,0.15)]"
           >
             Cek Risiko
           </Link>

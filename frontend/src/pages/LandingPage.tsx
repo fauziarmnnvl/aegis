@@ -12,9 +12,49 @@ const DISASTERS = [
   { code: 'GEMPA', name: 'Gempa Bumi', color: '#F43A09', Symbol: GempaSymbol, tag: 'Pergeseran dan getaran tanah' },
   { code: 'BANJIR', name: 'Banjir', color: '#1E88E5', Symbol: BanjirSymbol, tag: 'Aliran dan genangan air' },
   { code: 'LONGSOR', name: 'Tanah Longsor', color: '#8D6E63', Symbol: LongsorSymbol, tag: 'Pergerakan massa tanah' },
-  { code: 'KARHUTLA', name: 'Kebakaran Hutan & Lahan', color: '#FF6F00', Symbol: KarhutlaSymbol, tag: 'Konsentrasi asap dan panas' },
-  { code: 'ERUPSI', name: 'Letusan Gunung Berapi', color: '#D32F2F', Symbol: ErupsiSymbol, tag: 'Aktivitas vulkanik meningkat' },
 ] as const
+
+const PREVIEW_DATA = [
+  {
+    name: 'Gempa Bumi',
+    score: 72,
+    category: 'Tinggi',
+    desc: 'Berdasarkan kondisi yang diceritakan, struktur bangunan dan tingkat kerawanan wilayah menjadi faktor utama yang memengaruhi tingkat risiko.',
+    perluDiperhatikan: 'Struktur bangunan dan tingkat kerawanan wilayah menjadi faktor utama yang memengaruhi tingkat risiko.',
+    sudahMembantu: 'Pengetahuan mitigasi masyarakat menjadi salah satu faktor pendukung.',
+    rekomendasi: [
+      'Periksa kondisi struktur bangunan.',
+      'Kenali jalur evakuasi.',
+      'Ikuti simulasi kesiapsiagaan.'
+    ]
+  },
+  {
+    name: 'Banjir',
+    score: 55,
+    category: 'Sedang',
+    desc: 'Kedekatan dengan sungai dan kondisi drainase meningkatkan potensi banjir pada wilayah ini.',
+    perluDiperhatikan: 'Kedekatan dengan sungai dan kondisi drainase meningkatkan potensi banjir.',
+    sudahMembantu: 'Akses menuju lokasi evakuasi cukup baik.',
+    rekomendasi: [
+      'Bersihkan saluran air.',
+      'Siapkan tas siaga.',
+      'Ketahui lokasi pengungsian.'
+    ]
+  },
+  {
+    name: 'Tanah Longsor',
+    score: 84,
+    category: 'Sangat Tinggi',
+    desc: 'Kemiringan lereng dan kondisi tanah menjadi faktor utama kerawanan longsor tinggi.',
+    perluDiperhatikan: 'Kemiringan lereng dan kondisi tanah menjadi faktor utama.',
+    sudahMembantu: 'Vegetasi di sekitar lereng membantu mengurangi risiko.',
+    rekomendasi: [
+      'Hindari pembangunan di lereng curam.',
+      'Pantau retakan tanah.',
+      'Kenali jalur evakuasi.'
+    ]
+  }
+]
 
 function useInView(ref: React.RefObject<HTMLElement | null>, threshold = 0.2): boolean {
   const [inView, setInView] = useState(false)
@@ -64,15 +104,19 @@ const LandingPage = () => {
 
   // Preview stagger
   const [previewStep, setPreviewStep] = useState(0)
+  const [selectedPreview, setSelectedPreview] = useState(0)
+  const currentPreview = PREVIEW_DATA[selectedPreview]
+
   useEffect(() => {
     if (!previewInView) { setPreviewStep(0); return }
-    setPreviewStep(1)
+    setPreviewStep(0)
+    const t0 = setTimeout(() => setPreviewStep(1), 50)
     const t1 = setTimeout(() => setPreviewStep(2), 200)
     const t2 = setTimeout(() => setPreviewStep(3), 400)
     const t3 = setTimeout(() => setPreviewStep(4), 600)
     const t4 = setTimeout(() => setPreviewStep(5), 800)
-    return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); clearTimeout(t4) }
-  }, [previewInView])
+    return () => { clearTimeout(t0); clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); clearTimeout(t4) }
+  }, [previewInView, selectedPreview])
 
   return (
     <>
@@ -141,8 +185,8 @@ const LandingPage = () => {
           <AegisField state="ambient" variant="signal" activeIndex={activeSignal} density={5} seed={42} />
         </div>
         <div className="relative z-10 w-full">
-          <div className="max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12">
-            <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-16 md:mb-20 gap-6">
+          <div className="max-w-5xl mx-auto px-4 md:px-8 lg:px-12">
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-12 md:mb-16 gap-6">
               <div className="max-w-xl">
                 <p className="text-xs font-semibold text-orange-primary tracking-[0.2em] uppercase mb-3">
                   Risiko yang dapat dinilai
@@ -151,14 +195,19 @@ const LandingPage = () => {
                   Setiap wilayah punya karakteristik risiko yang berbeda
                 </h2>
               </div>
-              <div className="max-w-xs text-right">
-                <p className="text-xs text-navy-40 leading-relaxed italic">
+              <div className="md:text-right flex flex-col md:items-end">
+                <p className="text-sm font-medium text-navy-60 italic mb-3 transition-all duration-300">
                   {DISASTERS[activeSignal].tag}
                 </p>
+                <div className="flex gap-1.5">
+                  {DISASTERS.map((_, i) => (
+                    <span key={i} className={`h-1.5 rounded-full transition-all duration-500 ${i === activeSignal ? 'w-6 bg-orange-primary' : 'w-1.5 bg-border'}`} />
+                  ))}
+                </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-5 gap-4 md:gap-3">
+            <div className="flex overflow-x-auto md:overflow-x-visible pb-8 md:pb-0 snap-x snap-mandatory md:snap-none gap-4 md:gap-6 justify-start md:justify-center [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
               {DISASTERS.map((d, idx) => {
                 const isActive = idx === activeSignal
                 const Symbol = d.Symbol
@@ -167,7 +216,7 @@ const LandingPage = () => {
                     key={d.code}
                     onMouseEnter={() => handleSignalHover(idx)}
                     onClick={() => handleSignalClick(idx)}
-                    className={`group relative flex flex-col items-center gap-4 p-6 md:p-8 rounded-xl transition-all duration-500 ${
+                    className={`flex-none w-[260px] md:flex-1 md:w-auto snap-center group relative flex flex-col items-center gap-4 p-6 md:p-8 rounded-xl transition-all duration-500 ${
                       isActive
                         ? 'bg-bg-card border border-orange-light/20 shadow-sm'
                         : 'hover:bg-bg-card/40 border border-transparent'
@@ -433,28 +482,45 @@ const LandingPage = () => {
   </div>
 
   <div className="relative">
-    <div className={`flex items-center gap-2 mb-8 transition-all duration-700 ${previewStep >= 1 ? '' : 'opacity-0 translate-y-4'}`}>
-      <svg className="w-4 h-4 text-orange-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" /><circle cx="12" cy="10" r="3" />
-      </svg>
-      <span className="text-sm font-medium text-navy">Contoh — Kota Bandung, Jawa Barat</span>
-      <span className="text-[10px] text-navy-30 bg-bg-subtle px-2 py-0.5 rounded ml-1 border border-border">Contoh hasil</span>
+    <div className={`flex flex-col md:flex-row md:items-center gap-4 mb-8 transition-all duration-700 ${previewStep >= 1 ? '' : 'opacity-0 translate-y-4'}`}>
+      <div className="flex items-center gap-2">
+        <svg className="w-4 h-4 text-orange-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" /><circle cx="12" cy="10" r="3" />
+        </svg>
+        <span className="text-sm font-medium text-navy">Simulasi Hasil</span>
+        <span className="text-[10px] text-navy-30 bg-bg-subtle px-2 py-0.5 rounded ml-1 border border-border">Contoh hasil</span>
+      </div>
+      <div className="flex gap-2">
+        {PREVIEW_DATA.map((data, idx) => (
+          <button
+            key={idx}
+            onClick={() => setSelectedPreview(idx)}
+            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
+              selectedPreview === idx
+                ? 'bg-orange-primary text-white shadow-sm'
+                : 'bg-bg-card border border-border text-navy-60 hover:border-orange-light'
+            }`}
+          >
+            {data.name}
+          </button>
+        ))}
+      </div>
     </div>
 
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 transition-all duration-500" key={selectedPreview}>
       <div className="lg:col-span-5 lg:row-span-2 space-y-5">
         <div className={`transition-all duration-700 delay-100 ${previewStep >= 1 ? '' : 'opacity-0 translate-y-6'}`}>
-          <span className="text-[clamp(48px,6vw,72px)] font-bold text-navy tracking-tight">72</span>
+          <span className="text-[clamp(48px,6vw,72px)] font-bold text-navy tracking-tight">{currentPreview.score}</span>
           <span className="text-sm text-navy-40 ml-2">/ 100</span>
-          <span className="text-xs text-navy-30 ml-3 bg-bg-subtle px-2 py-0.5 rounded">Tinggi</span>
+          <span className="text-xs text-navy-30 ml-3 bg-bg-subtle px-2 py-0.5 rounded">{currentPreview.category}</span>
         </div>
         <div className={`max-w-[260px] transition-all duration-700 delay-200 ${previewStep >= 2 ? '' : 'opacity-0 translate-y-6'}`}>
-          <RiskLandscape score={72} category="Tinggi" compact />
+          <RiskLandscape score={currentPreview.score} category={currentPreview.category} compact />
         </div>
         <div className={`transition-all duration-700 delay-300 ${previewStep >= 3 ? '' : 'opacity-0 translate-y-6'}`}>
           <p className="text-xs font-medium text-navy-60 mb-2">Gambaran risiko:</p>
           <p className="text-sm text-navy-70 leading-relaxed">
-            Berdasarkan kondisi yang diceritakan, faktor geografis dan keterbatasan jalur evakuasi menjadi perhatian utama.
+            {currentPreview.desc}
           </p>
         </div>
       </div>
@@ -463,22 +529,24 @@ const LandingPage = () => {
         <div className={`transition-all duration-700 delay-400 ${previewStep >= 3 ? '' : 'opacity-0 translate-y-6'}`}>
           <div className="p-5 rounded-xl border border-orange-pale/50 bg-orange-pale/30">
             <p className="text-xs font-semibold text-orange-primary mb-1">Perlu diperhatikan</p>
-            <p className="text-sm text-navy-70">Kondisi geografis meningkatkan potensi risiko di wilayah ini.</p>
+            <p className="text-sm text-navy-70">{currentPreview.perluDiperhatikan}</p>
           </div>
         </div>
         <div className={`transition-all duration-700 delay-500 ${previewStep >= 4 ? '' : 'opacity-0 translate-y-6'}`}>
           <div className="p-5 rounded-xl border border-green-pale/50 bg-green-pale/30">
             <p className="text-xs font-semibold text-green-deep mb-1">Sudah membantu</p>
-            <p className="text-sm text-navy-70">Kesiapan warga cukup baik untuk menghadapi situasi darurat.</p>
+            <p className="text-sm text-navy-70">{currentPreview.sudahMembantu}</p>
           </div>
         </div>
         <div className={`transition-all duration-700 delay-600 ${previewStep >= 5 ? '' : 'opacity-0 translate-y-6'}`}>
-          <div className="flex items-start gap-3 p-5 rounded-xl border border-border bg-bg-card/60">
-            <span className="w-6 h-6 rounded-full bg-orange-primary text-white text-[10px] font-bold flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
-            <div>
-              <p className="text-xs font-semibold text-navy mb-0.5">Langkah berikutnya</p>
-              <p className="text-sm text-navy-70">Kenali jalur evakuasi dan titik kumpul terdekat.</p>
-            </div>
+          <p className="text-xs font-semibold text-navy mb-2 ml-1">Langkah berikutnya</p>
+          <div className="space-y-3">
+            {currentPreview.rekomendasi.map((rec, rIdx) => (
+              <div key={rIdx} className="flex items-start gap-3 p-4 rounded-xl border border-border bg-bg-card/60">
+                <span className="w-5 h-5 rounded-full bg-orange-primary text-white text-[10px] font-bold flex items-center justify-center flex-shrink-0 mt-0.5">{rIdx + 1}</span>
+                <p className="text-sm text-navy-70 leading-snug">{rec}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

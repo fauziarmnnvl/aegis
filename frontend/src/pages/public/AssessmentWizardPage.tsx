@@ -9,19 +9,6 @@ import type { SimpleQuestion } from '../../types'
 import { fetchQuestions } from '../../services/knowledgeService'
 import { humanizeOption, humanizeQuestion } from '../../utils/presenters'
 
-function getSharedRiskNames(
-  question: SimpleQuestion,
-  selectedRisks: { id: number; name: string }[],
-  questionsByRisk: Map<number, SimpleQuestion[]>,
-): string[] {
-  return selectedRisks
-    .filter((risk) => {
-      const riskQuestions = questionsByRisk.get(risk.id) || []
-      return riskQuestions.some((q) => q.id === question.id)
-    })
-    .map((risk) => risk.name)
-}
-
 const AssessmentWizardPage = () => {
   const navigate = useNavigate()
   const { state, dispatch, initApp, submitAssessment } = useAssessment()
@@ -119,27 +106,13 @@ const AssessmentWizardPage = () => {
     }
   }
 
-  // ─── Risks Step ────────────────────────────────────────
-  const toggleRisk = (dt: { id: number; code: string; name: string }) => {
-    const selected = state.selectedRisks
-    const exists = selected.find((r) => r.id === dt.id)
-    if (exists) {
-      dispatch({
-        type: 'SELECT_RISKS',
-        payload: selected.filter((r) => r.id !== dt.id),
-      })
-    } else {
-      dispatch({ type: 'SELECT_RISKS', payload: [...selected, dt] })
-    }
-  }
-
   const handleRisksConfirm = () => {
-    if (state.selectedRisks.length === 0) return
+    if (!state.selectedRisk) return
     dispatch({ type: 'GENERATE_QUEUE' })
   }
 
   const handleReset = () => {
-    dispatch({ type: 'SELECT_RISKS', payload: [] })
+    dispatch({ type: 'SELECT_RISK', payload: null })
   }
 
   // ─── Questions Step ────────────────────────────────────
@@ -212,13 +185,7 @@ const AssessmentWizardPage = () => {
   // ─── Question Step ─────────────────────────────────────
   if (state.step === 'questions' && currentQuestion) {
     const currentAnswer = state.answerMap[currentQuestion.id]
-    const isShared = currentQuestion.shared_across_disasters
-    const sharedRiskNames = isShared
-      ? getSharedRiskNames(currentQuestion, state.selectedRisks, state.questionsByRisk)
-      : []
-    const singleRisk = !isShared
-      ? state.selectedRisks.find((r) => r.id === currentQuestion.disaster_type_id)
-      : null
+    const singleRisk = state.selectedRisk
 
     return (
       <QuestionStep
@@ -232,7 +199,6 @@ const AssessmentWizardPage = () => {
         isFirst={isFirstQuestion}
         isLast={isLastQuestion}
         currentRiskName={singleRisk?.name ?? null}
-        sharedRiskNames={sharedRiskNames}
       />
     )
   }
@@ -258,10 +224,9 @@ const AssessmentWizardPage = () => {
     return (
       <RiskSelectionStep
         disasterTypes={state.disasterTypes}
-        selectedRisks={state.selectedRisks}
+        selectedRisk={state.selectedRisk}
         questionsByRisk={state.questionsByRisk}
-        onToggleRisk={toggleRisk}
-        onSetRisks={(risks) => dispatch({ type: 'SELECT_RISKS', payload: risks })}
+        onSetRisk={(risk) => dispatch({ type: 'SELECT_RISK', payload: risk })}
         onContinue={handleRisksConfirm}
         onReset={handleReset}
       />

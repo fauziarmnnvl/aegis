@@ -3,10 +3,9 @@ import type { DisasterType, SimpleQuestion } from '../../types'
 
 interface RiskSelectionStepProps {
   disasterTypes: DisasterType[]
-  selectedRisks: { id: number; code: string; name: string }[]
+  selectedRisk: { id: number; code: string; name: string } | null
   questionsByRisk: Map<number, SimpleQuestion[]>
-  onToggleRisk: (dt: { id: number; code: string; name: string }) => void
-  onSetRisks: (risks: { id: number; code: string; name: string }[]) => void
+  onSetRisk: (risk: { id: number; code: string; name: string } | null) => void
   onContinue: () => void
   onReset: () => void
 }
@@ -27,30 +26,11 @@ const riskConfig: Record<string, { color: string; label: string }> = {
   ERUPSI: { color: '#D32F2F', label: 'Aktivitas gunung dan zona sekitar' },
 }
 
-function computeQueueCount(
-  selectedRisks: { id: number }[],
-  questionsByRisk: Map<number, SimpleQuestion[]>,
-): number {
-  const seenIds = new Set<number>()
-  let count = 0
-  for (const risk of selectedRisks) {
-    const questions = questionsByRisk.get(risk.id) || []
-    for (const q of questions) {
-      if (!seenIds.has(q.id)) {
-        count++
-        seenIds.add(q.id)
-      }
-    }
-  }
-  return count
-}
-
 const RiskSelectionStep = ({
   disasterTypes,
-  selectedRisks,
+  selectedRisk,
   questionsByRisk,
-  onToggleRisk,
-  onSetRisks,
+  onSetRisk,
   onContinue,
   onReset,
 }: RiskSelectionStepProps) => {
@@ -58,17 +38,6 @@ const RiskSelectionStep = ({
     const questions = questionsByRisk.get(dt.id)
     return questions && questions.length > 0
   })
-
-  const allSelected = availableRisks.length > 0 && selectedRisks.length === availableRisks.length
-  const queueCount = selectedRisks.length > 0 ? computeQueueCount(selectedRisks, questionsByRisk) : 0
-
-  const handleSelectAll = () => {
-    if (allSelected) {
-      onReset()
-    } else {
-      onSetRisks(availableRisks)
-    }
-  }
 
   return (
     <div className="min-h-[80vh] px-4 py-12 max-w-3xl lg:max-w-[880px] mx-auto">
@@ -79,42 +48,30 @@ const RiskSelectionStep = ({
         </p>
         <div className="flex items-start justify-between gap-4">
           <h1 className="text-h2 text-navy">Pilih Risiko</h1>
-          <button
-            onClick={handleSelectAll}
-            className="hidden sm:block text-sm font-medium text-orange-primary hover:underline whitespace-nowrap flex-shrink-0 mt-1.5 transition-colors"
-          >
-            {allSelected ? 'Batalkan Semua' : 'Pilih Semua Risiko'}
-          </button>
         </div>
         <p className="text-body text-navy-70 mt-2">
-          Pilih jenis bencana yang ingin Anda ketahui tingkat risikonya. Anda dapat memilih lebih dari satu.
+          Pilih satu jenis bencana yang ingin Anda analisis.
         </p>
-        <button
-          onClick={handleSelectAll}
-          className="sm:hidden text-sm font-medium text-orange-primary hover:underline mt-3 transition-colors"
-        >
-          {allSelected ? 'Batalkan Semua' : 'Pilih Semua Risiko'}
-        </button>
       </div>
 
       {/* ─── Risk Cards Grid ────────────────────────────── */}
       <div className="flex flex-wrap justify-center gap-4">
         {availableRisks.map((dt) => {
-          const isSelected = selectedRisks.some((r) => r.id === dt.id)
+          const isSelected = selectedRisk?.id === dt.id
           const cfg = riskConfig[dt.code] || riskConfig.GEMPA
           const SymbolComponent = symbolMap[dt.code] || GempaSymbol
 
           return (
             <button
               key={dt.id}
-              onClick={() => onToggleRisk(dt)}
-              role="checkbox"
+              onClick={() => onSetRisk(dt)}
+              role="radio"
               aria-checked={isSelected}
               className={[
                 'w-full md:w-[calc(50%-8px)] lg:w-[260px] min-h-[145px]',
                 'p-4 rounded-xl border transition-all duration-200 text-left flex flex-col',
                 isSelected
-                  ? 'border-orange-primary bg-orange-pale/20'
+                  ? 'border-orange-primary bg-orange-pale/20 shadow-sm'
                   : 'border-border bg-bg-card hover:border-orange-light hover:bg-orange-pale/5',
               ].join(' ')}
             >
@@ -124,7 +81,7 @@ const RiskSelectionStep = ({
                   <SymbolComponent size={44} active={isSelected} />
                 </div>
                 {isSelected && (
-                  <div className="w-5 h-5 rounded-full border-2 border-orange-primary flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <div className="w-5 h-5 rounded-full border-2 border-orange-primary flex items-center justify-center flex-shrink-0 mt-0.5 bg-orange-primary/10">
                     <svg className="w-2.5 h-2.5 text-orange-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
                       <path d="M20 6L9 17l-5-5" />
                     </svg>
@@ -149,31 +106,26 @@ const RiskSelectionStep = ({
       {/* ─── Status ─────────────────────────────────────── */}
       <div className="mt-5 rounded-lg border border-border bg-bg-card px-4 py-3 text-sm text-navy-60">
         <span className="font-semibold text-navy">
-          {selectedRisks.length === 0 ? 'Belum ada risiko dipilih' : `${selectedRisks.length} Risiko Dipilih`}
+          {!selectedRisk ? 'Belum ada risiko dipilih' : `Risiko terpilih: ${selectedRisk.name}`}
         </span>
-        {selectedRisks.length > 0 && (
-          <span className="ml-2 text-navy-40">
-            {queueCount} pertanyaan, beberapa pertanyaan serupa akan digabungkan.
-          </span>
-        )}
       </div>
 
       {/* ─── Actions ────────────────────────────────────── */}
       <div className="flex gap-3 mt-6">
-        {selectedRisks.length > 0 && (
+        {selectedRisk && (
           <button
             onClick={onReset}
             className="px-5 py-3 text-sm font-medium text-navy-70 border border-border rounded-lg hover:bg-bg-subtle transition-colors"
           >
-            Reset
+            Batalkan Pilihan
           </button>
         )}
         <button
           onClick={onContinue}
-          disabled={selectedRisks.length === 0}
+          disabled={!selectedRisk}
           className="flex-1 py-3 bg-orange-primary text-white font-semibold rounded-lg disabled:opacity-40 disabled:cursor-not-allowed hover:bg-orange-primary/90 transition-colors"
         >
-          {selectedRisks.length === 0 ? 'Pilih risiko dulu' : 'Lanjut Penilaian'}
+          {!selectedRisk ? 'Pilih satu risiko dulu' : 'Lanjut Penilaian'}
         </button>
       </div>
     </div>
